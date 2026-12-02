@@ -7,13 +7,21 @@ import java.util.Scanner;
 
 public class searchFile{
     public static void main(String[] args) throws IOException {
-        if(args.length!=2){
-            System.out.println("skriv in 2 kommando"); 
-            return; 
-        }
-        String word = args[0]; 
-        String file = args[1]; 
         Scanner myScanner = new Scanner(System.in);
+        if (!myScanner.hasNextLine()) {
+            myScanner.close();
+            return;
+        }
+
+        String[] command = myScanner.nextLine().trim().split("\\s+", 3);
+        if (command.length != 3 || !command[0].equals("search")) {
+            System.err.println("Usage: search <pattern> <file>");
+            myScanner.close();
+            return;
+        }
+       
+        String word = command[1]; 
+        String file = command[2]; 
         File inputFile = new File(file);
 
         if(!inputFile.exists()){
@@ -22,8 +30,6 @@ public class searchFile{
             inputFile = new File(file);
 
         }
-        
-    
         
         BufferedReader reader = new BufferedReader(new FileReader(inputFile));
         String currentLine;
